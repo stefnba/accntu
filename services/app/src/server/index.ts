@@ -4,6 +4,7 @@ import {
     connectedRouter,
     importRouter,
     labelRouter,
+    statsRouter,
     tagRouter,
     transactionRouter
 } from '@server/api';
@@ -80,7 +81,8 @@ const routes = app
     .route('/user', user)
     .route('/import', importRouter)
     .route('/upload', upload)
-    .route('/tags', tagRouter);
+    .route('/tags', tagRouter)
+    .route('/stats', statsRouter);
 
 export type AppType = typeof routes;
 export default app;

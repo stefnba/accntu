@@ -1,3 +1,4 @@
+import statsRouter from '@features/statistic/server/api/routes';
 import tagRouter from '@features/tag/server/api/routes';
 
 import authRouter from '../auth/api';
@@ -16,5 +17,6 @@ export {
     transactionRouter,
     connectedRouter,
     authRouter,
-    tagRouter
+    tagRouter,
+    statsRouter
 };
