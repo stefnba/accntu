@@ -17,7 +17,7 @@ export const ListLabels = () => {
     if (isLoading) return <div>Loading...</div>;
 
     return (
-        <div className="grid grid-cols-1 gap-4 mt-4 max-w-[700px]">
+        <div className="grid grid-cols-1 gap-4 mt-4 max-w-[600px]">
             {data?.map((l) => <LabelCardForList label={l} key={l.id} />)}
         </div>
     );
@@ -85,7 +85,7 @@ const ListChildLabels = ({
     return (
         <div
             style={{ paddingLeft: level + 1 * 50 }}
-            className="grid grid-cols-1 gap-4 mt-4 mb-2 max-w-[800px]"
+            className="grid grid-cols-1 gap-4 mt-4 mb-2 max-w-[600px]"
         >
             {data?.map((l) => <LabelCardForList label={l} key={l.id} />)}
         </div>

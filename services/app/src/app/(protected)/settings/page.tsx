@@ -1,3 +1,4 @@
+import { Label } from '@/components/icons';
 import { PageHeader } from '@/components/page/header';
 import {
     CardDescription,
@@ -7,7 +8,6 @@ import {
     NavCard
 } from '@/components/ui/card';
 import { IconType } from 'react-icons';
-import { BiLabel } from 'react-icons/bi';
 import { BsBank } from 'react-icons/bs';
 import { CgHashtag } from 'react-icons/cg';
 
@@ -29,7 +29,7 @@ const navItems: TNavItem[] = [
         title: 'Labels',
         href: '/settings/label',
         description: 'Manage labels to categorize your transactions.',
-        avatar: BiLabel
+        avatar: Label
     },
     {
         title: 'Tags',

@@ -22,6 +22,7 @@ import {
     TooltipTrigger
 } from '@/components/ui/tooltip';
 import { AccountIcon } from '@/features/connectedBank/components/account-card';
+import { LabelIcon } from '@/features/label/components/label-icon';
 import { LabelSelectCommand } from '@/features/label/components/label-select';
 import { TGetTransactionsResponse } from '@/features/transaction/api/get-transactions';
 import { useUpdateTransaction } from '@/features/transaction/api/update-transaction';
@@ -147,6 +148,25 @@ export const columns: ColumnDef<TRow>[] = [
         //     <TransactionTableColumnHeader title="Label" key={column} />
         // ),
         header: 'Label',
+        cell: ({ row }) => {
+            const { label } = row.original;
+
+            if (!label) {
+                return null;
+            }
+
+            return (
+                <div className="flex items-center">
+                    <LabelIcon
+                        className="size-6 p-1 rounded-md"
+                        color={label.color}
+                    />
+                    <div className="ml-1 font-semibold text-sm">
+                        {label.name}
+                    </div>
+                </div>
+            );
+        },
         enableSorting: true
     },
     {

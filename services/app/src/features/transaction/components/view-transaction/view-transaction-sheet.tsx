@@ -166,22 +166,24 @@ export const ViewTransactionSheet: React.FC<Props> = () => {
                         )}
 
                         {label && (
-                            <div>
-                                <LabelCard
-                                    label={label}
-                                    action={
-                                        <LabelSelectPopover
-                                            handleSelect={(labelId) =>
-                                                updateTransaction({ labelId })
-                                            }
+                            <LabelCard
+                                label={label}
+                                action={
+                                    <LabelSelectPopover
+                                        handleSelect={(labelId) =>
+                                            updateTransaction({ labelId })
+                                        }
+                                    >
+                                        <Button
+                                            className="text-white p-2 m-0 h-auto bg-transparent hover:bg-opacity-10"
+                                            variant="ghost"
+                                            size="sm"
                                         >
-                                            <Button variant="ghost" size="sm">
-                                                <LuChevronsUpDown />
-                                            </Button>
-                                        </LabelSelectPopover>
-                                    }
-                                />
-                            </div>
+                                            <LuChevronsUpDown className="text-white" />
+                                        </Button>
+                                    </LabelSelectPopover>
+                                }
+                            />
                         )}
                     </div>
 
