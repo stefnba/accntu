@@ -1,4 +1,4 @@
-import { UseZodFormReturn } from '@/components/form/use-form';
+import { UseZodFormReturn } from '@/components/form/hooks';
 import { FormControl, FormDescription, FormField, FormItem, FormLabel } from '@/components/ui/form';
 import { useLabelEndpoints } from '@/features/label/api';
 import { LabelListItem } from '@/features/label/components/label-selector/label-list-item';

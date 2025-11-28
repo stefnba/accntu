@@ -71,14 +71,7 @@ export const LabelSelectorContent: React.FC<LabelSelectorContentProps> = ({
                     <div className="flex items-center justify-between p-3 bg-muted rounded-lg">
                         <div className="flex items-center gap-2">
                             <span className="text-sm text-muted-foreground">Current:</span>
-                            <LabelBadge
-                                label={{
-                                    id: selectedLabel.id,
-                                    color: selectedLabel.color,
-                                    name: selectedLabel.name,
-                                    icon: selectedLabel.icon,
-                                }}
-                            />
+                            <LabelBadge label={selectedLabel} />
                         </div>
                         <Button variant="ghost" size="sm" onClick={() => handleSelect(null)}>
                             Clear
@@ -111,14 +104,7 @@ export const LabelSelectorContent: React.FC<LabelSelectorContentProps> = ({
                     </Button>
                     <div className="flex items-center gap-2">
                         <span className="text-sm text-muted-foreground">Parent:</span>
-                        <LabelBadge
-                            label={{
-                                id: parentLabel.id,
-                                color: parentLabel.color,
-                                name: parentLabel.name,
-                                icon: parentLabel.icon,
-                            }}
-                        />
+                        <LabelBadge label={parentLabel} />
                     </div>
                 </div>
             )}

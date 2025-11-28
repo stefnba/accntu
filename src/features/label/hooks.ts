@@ -34,7 +34,10 @@ export const useLabelUpsertModal = () => {
 
     return {
         isModalOpen: modal.isOpen,
-        closeModal: modal.close,
+        closeModal: () => {
+            modal.close();
+            subViewModal.close();
+        },
         modalView: modal.view,
         openModal: ({
             view,

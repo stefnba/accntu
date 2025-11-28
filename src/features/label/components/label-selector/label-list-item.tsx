@@ -2,21 +2,19 @@
 
 import { Button } from '@/components/ui/button';
 
-import type { TLabelService } from '@/features/label/schemas';
+import type { TLabel } from '@/features/label/schemas';
 import { cn } from '@/lib/utils';
 import { renderLabelIcon } from '@/lib/utils/icon-renderer';
 import { ChevronRightIcon } from 'lucide-react';
 
 interface LabelItemProps {
-    label: TLabelService['selectFlattened'];
+    label: TLabel & { hasChildren: boolean };
     selectedLabelId?: string | null;
     onSelect: (labelId: string) => void;
     onExpand?: (parentId: string) => void;
 }
 
-export const LabelListItem = ({ label, selectedLabelId, onSelect, onExpand }: LabelItemProps) => {
-    const isSelected = selectedLabelId === label.id;
-
+export const LabelListItem = ({ label, onSelect, onExpand }: LabelItemProps) => {
     const handleExpand = (e: React.MouseEvent) => {
         e.stopPropagation();
         onExpand?.(label.id);

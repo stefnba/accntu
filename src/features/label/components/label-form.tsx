@@ -1,14 +1,14 @@
 'use client';
 
-import { Form, FormInput, FormSelect, FormSubmitButton, useUpsertForm } from '@/components/form';
+import { useUpsertForm } from '@/components/form';
 import { Label } from '@/components/ui/label';
 import { Separator } from '@/components/ui/separator';
 import { useLabelEndpoints } from '@/features/label/api';
 import { IconPicker } from '@/features/label/components/icon-picker';
 import { LabelBadge } from '@/features/label/components/label-badge';
-import { DEFAULT_LABEL_COLOR } from '@/features/label/config';
-import { useLabelModal } from '@/features/label/hooks';
-import { labelColors, labelServiceSchemas } from '@/features/label/schemas';
+import { DEFAULT_LABEL_COLOR, labelColors } from '@/features/label/config';
+import { useLabelUpsertModal } from '@/features/label/hooks';
+import { labelSchemas, TLabel } from '@/features/label/schemas';
 import { useEffect, useState } from 'react';
 
 interface LabelFormProps {
@@ -19,9 +19,9 @@ interface LabelFormProps {
 export const LabelForm = ({ labelId, parentId }: LabelFormProps) => {
     const isEditMode = Boolean(labelId);
 
-    const { closeModal } = useLabelModal();
+    const { closeModal } = useLabelUpsertModal();
 
-    const { data: rootLabels } = useLabelEndpoints.getRoots({});
+    const { data: availableParents } = useLabelEndpoints.getAll({});
     const { data: labelData } = useLabelEndpoints.getById(
         {
             param: { id: labelId || '' },
@@ -35,16 +35,23 @@ export const LabelForm = ({ labelId, parentId }: LabelFormProps) => {
     const [selectedColor, setSelectedColor] = useState('#6B7280');
     const [selectedIcon, setSelectedIcon] = useState<string>('');
 
-    const form = useUpsertForm({
+    const {
+        form,
+        Form: UpsertForm,
+        Input: UpsertInput,
+        Select: UpsertSelect,
+        SubmitButton: UpsertSubmitButton,
+    } = useUpsertForm({
+        mode: isEditMode ? 'update' : 'create',
         create: {
-            schema: labelServiceSchemas.insert,
+            schema: labelSchemas.create.form,
             defaultValues: {
                 name: '',
                 color: '#6B7280',
             },
             onSubmit: async (data) => {
                 await createMutation.mutateAsync(
-                    { json: data },
+                    { json: { ...data } },
                     {
                         onSuccess: () => {
                             closeModal();
@@ -54,7 +61,7 @@ export const LabelForm = ({ labelId, parentId }: LabelFormProps) => {
             },
         },
         update: {
-            schema: labelServiceSchemas.update,
+            schema: labelSchemas.updateById.form,
             defaultValues: {
                 name: labelData?.name || '',
                 color: labelData?.color || '#6B7280',
@@ -72,7 +79,6 @@ export const LabelForm = ({ labelId, parentId }: LabelFormProps) => {
                 );
             },
         },
-        isUpdate: isEditMode,
     });
 
     useEffect(() => {
@@ -95,19 +101,36 @@ export const LabelForm = ({ labelId, parentId }: LabelFormProps) => {
             setSelectedColor('#6B7280');
             setSelectedIcon('');
         }
-    }, [labelData, parentId, isEditMode]);
+    }, [labelData, parentId, isEditMode, form]);
 
     const parentOptions =
-        rootLabels
+        availableParents
             ?.filter((label) => !isEditMode || label.id !== labelId)
             ?.map((label) => ({
                 value: label.id,
                 label: label.name,
             })) || [];
 
+    const currentName = form.watch();
+
+    const previewLabel: TLabel = {
+        id: 'new',
+        color: selectedColor || DEFAULT_LABEL_COLOR,
+        name: String(currentName.name) || 'Label',
+        icon: selectedIcon,
+        isActive: true,
+        createdAt: new Date(),
+        updatedAt: new Date(),
+        userId: '',
+        parentId: null,
+        index: 0,
+        imageUrl: null,
+        firstParentId: null,
+    };
+
     return (
-        <Form form={form}>
-            <FormInput form={form} name="name" label="Name" placeholder="Enter label name" />
+        <UpsertForm>
+            <UpsertInput name="name" label="Name" placeholder="Enter label name" />
 
             <div className="space-y-4">
                 <div className="space-y-2">
@@ -146,8 +169,7 @@ export const LabelForm = ({ labelId, parentId }: LabelFormProps) => {
                 <Label>Parent Label</Label>
             </div>
 
-            <FormSelect
-                form={form}
+            <UpsertSelect
                 name="parentId"
                 label="Parent Label"
                 placeholder="Select parent label"
@@ -158,21 +180,12 @@ export const LabelForm = ({ labelId, parentId }: LabelFormProps) => {
 
             <div className="flex items-center gap-4">
                 <Label>Preview</Label>
-                <LabelBadge
-                    label={{
-                        id: 'new',
-                        color: selectedColor || DEFAULT_LABEL_COLOR,
-                        name: form.watch('name') || 'Label',
-                        icon: selectedIcon,
-                    }}
-                />
+                <LabelBadge label={previewLabel} />
             </div>
 
             <Separator className="my-6" />
 
-            <FormSubmitButton form={form}>
-                {isEditMode ? 'Update Label' : 'Create Label'}
-            </FormSubmitButton>
-        </Form>
+            <UpsertSubmitButton>{isEditMode ? 'Update Label' : 'Create Label'}</UpsertSubmitButton>
+        </UpsertForm>
     );
 };
