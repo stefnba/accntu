@@ -273,4 +273,5 @@ export const labelQueries = createFeatureQueries('label', labelTableConfig)
     })
     .build();
 
-export type TLabel = InferFeatureType<typeof labelQueries>;
+export type TLabelWithRelations = InferFeatureType<typeof labelQueries>;
+export type TLabel = Omit<TLabelWithRelations, 'parent' | 'children'>;

@@ -83,3 +83,5 @@ export const labelSchemas = createFeatureSchemas(labelTableConfig)
         };
     })
     .build();
+
+export { type TLabel, type TLabelWithRelations } from '@/features/label/server/db/queries';
