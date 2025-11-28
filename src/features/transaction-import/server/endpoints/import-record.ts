@@ -9,7 +9,7 @@ const app = new Hono()
         routeHandler(c)
             .withUser()
             .handle(async ({ userId, validatedInput }) => {
-                const { page, pageSize, ...filters } = validatedInput.query;
+                const { page, pageSize, ...filters } = validatedInput.query || {};
                 return await transactionImportServices.getMany({
                     userId,
                     filters,
@@ -37,15 +37,18 @@ const app = new Hono()
             )
     )
 
-    .post('/:id/activate', zValidator('param', transactionImportSchemas.getById.endpoint.param), (c) =>
-        routeHandler(c)
-            .withUser()
-            .handleMutation(async ({ userId, validatedInput }) =>
-                transactionImportServices.activate({
-                    ids: { id: validatedInput.param.id },
-                    userId,
-                })
-            )
+    .post(
+        '/:id/activate',
+        zValidator('param', transactionImportSchemas.getById.endpoint.param),
+        (c) =>
+            routeHandler(c)
+                .withUser()
+                .handleMutation(async ({ userId, validatedInput }) =>
+                    transactionImportServices.activate({
+                        ids: { id: validatedInput.param.id },
+                        userId,
+                    })
+                )
     )
 
     .patch(

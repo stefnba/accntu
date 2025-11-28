@@ -488,13 +488,10 @@ describe('Bucket API Endpoints', () => {
                 { headers: auth.authHeaders }
             );
 
-            expect([200, 201, 400, 404]).toContain(updateRes.status); // 400 may occur if validation requires more fields
+            expect([201, 400, 404]).toContain(updateRes.status); // 400 may occur if validation requires more fields
             if (updateRes.status === 201) {
                 const response = await updateRes.json();
                 expect(response.data.status).toBe('settled');
-            } else if (updateRes.status === 200) {
-                const response = await updateRes.json();
-                expect(response.status).toBe('settled');
             }
         });
 

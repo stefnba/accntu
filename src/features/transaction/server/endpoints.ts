@@ -10,7 +10,7 @@ const app = new Hono()
         routeHandler(c)
             .withUser()
             .handle(async ({ userId, validatedInput }) => {
-                const { page, pageSize, ...filters } = validatedInput.query;
+                const { page, pageSize, ...filters } = validatedInput.query || {};
 
                 return await transactionServices.getMany({
                     userId,

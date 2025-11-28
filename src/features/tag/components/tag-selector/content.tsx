@@ -17,7 +17,7 @@ export const TagSelectorContent = () => {
 
     const [searchTerm, setSearchTerm] = useState('');
 
-    const { data: tags = [] } = useTagEndpoints.getAll({ query: { search: searchTerm } });
+    const { data: tags = [] } = useTagEndpoints.getAll({ query: { name: searchTerm } });
     const createTagMutation = useTagEndpoints.create();
     const assignTagsMutation = useTagEndpoints.assignToTransaction();
 

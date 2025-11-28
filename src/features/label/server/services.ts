@@ -19,10 +19,11 @@ export const labelServices = createFeatureServices('label')
             const maxindexResult = await queries.getMaxIndex({ parentId, userId: input.userId });
 
             const nextindex = (maxindexResult[0]?.maxSort ?? -1) + 1;
-            return await queries.create({
+            const [newLabel] = await queries.create({
                 data: { ...input.data, index: nextindex },
                 userId: input.userId,
             });
+            return newLabel;
         },
     }))
     /**

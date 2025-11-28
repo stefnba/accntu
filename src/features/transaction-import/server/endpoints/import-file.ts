@@ -7,11 +7,17 @@ import { zValidator } from '@/server/lib/validation';
 import { Hono } from 'hono';
 
 const app = new Hono()
+
+    /**
+     * Get all transaction import files.
+     *
+     * Can be filtered by status and import ID.
+     */
     .get('/', zValidator('query', transactionImportFileSchemas.getMany.endpoint.query), (c) =>
         routeHandler(c)
             .withUser()
             .handle(async ({ userId, validatedInput }) => {
-                const { page, pageSize, ...filters } = validatedInput.query;
+                const { page, pageSize, ...filters } = validatedInput.query || {};
                 return await transactionImportFileServices.getMany({
                     userId,
                     filters,
@@ -58,15 +64,18 @@ const app = new Hono()
                 )
     )
 
-    .delete('/:id', zValidator('param', transactionImportFileSchemas.removeById.endpoint.param), (c) =>
-        routeHandler(c)
-            .withUser()
-            .handleMutation(async ({ userId, validatedInput }) =>
-                transactionImportFileServices.removeById({
-                    ids: { id: validatedInput.param.id },
-                    userId,
-                })
-            )
+    .delete(
+        '/:id',
+        zValidator('param', transactionImportFileSchemas.removeById.endpoint.param),
+        (c) =>
+            routeHandler(c)
+                .withUser()
+                .handleMutation(async ({ userId, validatedInput }) =>
+                    transactionImportFileServices.removeById({
+                        ids: { id: validatedInput.param.id },
+                        userId,
+                    })
+                )
     )
 
     .post(

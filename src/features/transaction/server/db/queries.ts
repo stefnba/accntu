@@ -59,7 +59,11 @@ export const transactionQueries = createFeatureQueries('transaction', transactio
             }
 
             if (filters?.type?.length) {
-                whereConditions.push(inArray(transaction.type, filters.type));
+                const types = transactionTableConfig.getFiltersSchema().shape.type;
+                const validated = types.safeParse(filters.type);
+                if (validated.success) {
+                    whereConditions.push(eq(transaction.type, validated.data));
+                }
             }
 
             if (filters?.currencies?.length) {

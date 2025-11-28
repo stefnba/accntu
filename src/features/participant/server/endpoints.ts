@@ -10,16 +10,14 @@ const app = new Hono()
     .get('/', zValidator('query', participantSchemas.getMany.endpoint.query), (c) =>
         routeHandler(c)
             .withUser()
-            .handle(async ({ userId, validatedInput }) =>
-                participantServices.getMany({
-                    pagination: {
-                        page: validatedInput.query.page,
-                        pageSize: validatedInput.query.pageSize,
-                    },
-                    filters: validatedInput.query,
-                    userId: userId,
-                })
-            )
+            .handle(async ({ userId, validatedInput }) => {
+                const { page, pageSize, ...filters } = validatedInput.query || {};
+                return participantServices.getMany({
+                    pagination: { page, pageSize },
+                    filters,
+                    userId,
+                });
+            })
     )
 
     // Get participant by ID

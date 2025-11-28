@@ -150,7 +150,7 @@ export const useFileUpload = () => {
                                 connectedBankAccountId,
                             },
                         });
-                        currentImportId = draftImport.id;
+                        currentImportId = draftImport.data?.id;
                         setImportId(currentImportId);
                     } catch (error) {
                         throw new Error(
@@ -160,6 +160,7 @@ export const useFileUpload = () => {
                     }
                 }
 
+                // todo use notification instead of throwing an error
                 if (!currentImportId) {
                     throw new Error('No import ID available. Please select an account first.');
                 }
@@ -226,7 +227,7 @@ export const useFileUpload = () => {
                     progress: 100,
                     s3Key: file.filename,
                     uploadUrl: file.url,
-                    fileId: fileRecord.id, // Store the database file ID
+                    fileId: fileRecord.data?.id, // Store the database file ID
                 });
             } catch (error) {
                 if (progressInterval) clearInterval(progressInterval);

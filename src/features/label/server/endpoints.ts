@@ -8,12 +8,14 @@ const app = new Hono()
     .get('/flattened', zValidator('query', labelSchemas.getFlattened.endpoint.query), (c) =>
         routeHandler(c)
             .withUser()
-            .handle(async ({ userId, validatedInput }) =>
-                labelServices.getFlattened({
+            .handle(async ({ userId, validatedInput }) => {
+                const { page, pageSize, ...filters } = validatedInput.query || {};
+                return labelServices.getFlattened({
                     userId,
-                    filters: validatedInput.query.filters,
-                })
-            )
+                    filters,
+                    pagination: { page, pageSize },
+                });
+            })
     )
 
     .put('/reorder', zValidator('json', labelSchemas.reorder.endpoint.json), (c) =>
@@ -31,7 +33,7 @@ const app = new Hono()
         routeHandler(c)
             .withUser()
             .handle(async ({ userId, validatedInput }) => {
-                const { page, pageSize, ...filters } = validatedInput.query;
+                const { page, pageSize, ...filters } = validatedInput.query || {};
                 return labelServices.getMany({
                     filters,
                     pagination: { page, pageSize },

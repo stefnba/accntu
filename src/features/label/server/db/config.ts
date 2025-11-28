@@ -11,7 +11,7 @@ export const labelTableConfig = createFeatureTableConfig(label)
         })
     )
     .omitBaseSchema(['index'])
-    .restrictUpsertFields(['name', 'parentId', 'firstParentId'])
+    .restrictUpsertFields(['name', 'parentId', 'firstParentId', 'color', 'icon', 'imageUrl'])
     .enableFiltering({
         search: z.string(),
         parentId: z.string(),

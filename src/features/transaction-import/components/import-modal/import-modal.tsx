@@ -68,6 +68,9 @@ export const ImportModal: React.FC<ImportModalProps> = ({ onSuccess }) => {
         <ResponsiveModal size="auto" open={modalOpen} onOpenChange={handleOpenChange}>
             <View name="accountSelection">
                 <ResponsiveModal.Content>
+                    <ResponsiveModal.Header>
+                        <ResponsiveModal.Title>{stepConfig.title}</ResponsiveModal.Title>
+                    </ResponsiveModal.Header>
                     <div className="px-4 sm:px-6 pb-4 sm:pb-6 transition-all duration-300 ease-in-out">
                         <AccountSelectionStep />
                     </div>
@@ -76,6 +79,9 @@ export const ImportModal: React.FC<ImportModalProps> = ({ onSuccess }) => {
 
             <View name="upload">
                 <ResponsiveModal.Content>
+                    <ResponsiveModal.Header>
+                        <ResponsiveModal.Title>{stepConfig.title}</ResponsiveModal.Title>
+                    </ResponsiveModal.Header>
                     <div className="px-4 sm:px-6 pb-4 sm:pb-6 transition-all duration-300 ease-in-out">
                         <UploadStep />
                     </div>
@@ -84,6 +90,9 @@ export const ImportModal: React.FC<ImportModalProps> = ({ onSuccess }) => {
 
             <View name="processing">
                 <ResponsiveModal.Content>
+                    <ResponsiveModal.Header>
+                        <ResponsiveModal.Title>{stepConfig.title}</ResponsiveModal.Title>
+                    </ResponsiveModal.Header>
                     <div className="px-4 sm:px-6 pb-4 sm:pb-6 transition-all duration-300 ease-in-out">
                         <ProcessingAndPreviewStep />
                     </div>
@@ -92,6 +101,9 @@ export const ImportModal: React.FC<ImportModalProps> = ({ onSuccess }) => {
 
             <View name="success">
                 <ResponsiveModal.Content>
+                    <ResponsiveModal.Header>
+                        <ResponsiveModal.Title>{stepConfig.title}</ResponsiveModal.Title>
+                    </ResponsiveModal.Header>
                     <div className="px-4 sm:px-6 pb-4 sm:pb-6 transition-all duration-300 ease-in-out">
                         <SuccessStep onContinue={handleClose} />
                     </div>

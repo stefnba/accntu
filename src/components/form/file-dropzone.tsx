@@ -76,7 +76,7 @@ export function FormFileDropzone<
         <FormField
             control={form.control}
             name={name}
-            render={({ field }) => (
+            render={() => (
                 <FormItem className={className}>
                     {label && <FormLabel>{label}</FormLabel>}
                     {description && <FormDescription>{description}</FormDescription>}

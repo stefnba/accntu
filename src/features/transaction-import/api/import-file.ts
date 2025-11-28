@@ -13,15 +13,17 @@ export const useImportFileEndpoints = {
      * Create file record from S3 upload
      */
     createFromS3: createMutation(
-        apiClient['transaction-import'].files['from-s3'].$post,
+        apiClient['transaction-import'].files.$post,
         TRANSACTION_IMPORT_FILE_QUERY_KEYS.FILES
     ),
 
     /**
-     * Get files by import ID
+     * Get all transaction import files.
+     *
+     * Can be filtered by status and import ID.
      */
-    getByImport: createQuery(
-        apiClient['transaction-import'].files.import[':importId'].$get,
+    getMany: createQuery(
+        apiClient['transaction-import'].files.$get,
         TRANSACTION_IMPORT_FILE_QUERY_KEYS.FILES
     ),
 

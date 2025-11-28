@@ -246,7 +246,11 @@ describe('Label API Endpoints', () => {
 
         it('should get flattened labels', async () => {
             const res = await client.api.labels.flattened.$get(
-                { query: {} },
+                {
+                    query: {
+                        search: 'test',
+                    },
+                },
                 { headers: auth.authHeaders }
             );
 

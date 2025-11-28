@@ -12,7 +12,7 @@ export const adminGlobalBankEndpoints = new Hono()
             .withUser()
             .withAdmin()
             .handle(async ({ validatedInput }) => {
-                const { page, pageSize, ...filters } = validatedInput.query;
+                const { page, pageSize, ...filters } = validatedInput.query || {};
                 return globalBankServices.getMany({
                     filters,
                     pagination: { page, pageSize },

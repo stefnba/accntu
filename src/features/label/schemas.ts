@@ -47,12 +47,17 @@ export const labelSchemas = createFeatureSchemas(labelTableConfig)
      */
     .addSchema('getFlattened', ({ helpers }) => {
         const schema = z.object({
-            filters: helpers.buildFiltersSchema(),
+            filters: helpers.buildFiltersSchema().partial(),
             userId: z.string(),
+            pagination: helpers.buildPaginationSchema().partial().optional(),
         });
         return {
             endpoint: {
-                query: schema.omit({ userId: true }),
+                query: schema.shape.filters
+                    .partial()
+                    .extend(helpers.buildPaginationSchema().partial().shape)
+                    .partial()
+                    .optional(),
             },
             service: schema,
             query: schema,
@@ -60,19 +65,20 @@ export const labelSchemas = createFeatureSchemas(labelTableConfig)
     })
     .addSchema('create', ({ schemas }) => {
         const publicSchema = schemas.inputData.insert;
+        const fullSchema = schemas.input.create.extend({
+            data: publicSchema.extend({
+                index: z.number().int(),
+            }),
+        });
 
         return {
             endpoint: {
                 json: publicSchema,
             },
-            service: publicSchema,
+            service: schemas.input.create,
             // in service, we add index to the data
             // query uses the schema with index
-            query: schemas.input.create.extend({
-                data: publicSchema.extend({
-                    index: z.number().int(),
-                }),
-            }),
+            query: fullSchema,
             form: publicSchema,
         };
     })

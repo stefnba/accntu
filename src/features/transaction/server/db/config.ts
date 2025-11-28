@@ -21,7 +21,7 @@ export const transactionTableConfig = createFeatureTableConfig(transaction)
         endDate: z.date(),
         accountIds: z.array(z.string()),
         labelIds: z.array(z.string()),
-        type: z.array(z.enum(['transfer', 'credit', 'debit'])),
+        type: z.enum(['transfer', 'credit', 'debit']),
         currencies: z.array(z.string()),
         tagIds: z.array(z.string()),
     })

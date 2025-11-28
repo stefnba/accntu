@@ -41,7 +41,7 @@ export const GlobalBankManager = () => {
 
     const { data: banks, isLoading } = useAdminGlobalBankEndpoints.getAll({
         query: {
-            query: searchQuery,
+            search: searchQuery,
             country: selectedCountry,
         },
     });

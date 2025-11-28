@@ -4,7 +4,7 @@ import { createFeatureServices } from '@/server/lib/service';
 
 export const bucketServices = createFeatureServices('bucket')
     .registerSchema(bucketSchemas)
-    .registerQueries(bucketQueries.build())
+    .registerQueries(bucketQueries)
     .withStandard((builder) =>
         builder.create().getById().getMany().updateById().removeById().createMany()
     )

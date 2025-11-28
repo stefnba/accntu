@@ -9,7 +9,13 @@ import { createFeatureTableConfig } from '@/server/lib/db/table/feature-config';
 import z from 'zod';
 
 export const globalBankTableConfig = createFeatureTableConfig(globalBank)
+    .transform((base) =>
+        base.extend({
+            isActive: z.boolean(),
+        })
+    )
     .restrictUpsertFields([
+        'isActive',
         'bic',
         'color',
         'country',
@@ -31,6 +37,7 @@ export const globalBankAccountTableConfig = createFeatureTableConfig(globalBankA
     .transform((base) =>
         base.extend({
             transformConfig: transformConfigSchema,
+            isActive: z.boolean(),
         })
     )
     .enablePagination()
@@ -39,6 +46,7 @@ export const globalBankAccountTableConfig = createFeatureTableConfig(globalBankA
         type: z.enum(['checking', 'savings', 'credit_card', 'investment']),
     })
     .restrictUpsertFields([
+        'isActive',
         'globalBankId',
         'type',
         'name',

@@ -13,8 +13,8 @@ const app = new Hono()
             .handle(async ({ userId, validatedInput }) =>
                 bucketServices.getMany({
                     pagination: {
-                        page: validatedInput.query.page,
-                        pageSize: validatedInput.query.pageSize,
+                        page: validatedInput.query?.page,
+                        pageSize: validatedInput.query?.pageSize,
                     },
                     filters: validatedInput.query,
                     userId: userId,

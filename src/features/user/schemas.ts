@@ -19,24 +19,13 @@ export const userSettingsSchema = z.object({
 export type TUserSettings = z.infer<typeof userSettingsSchema>;
 
 export const userSchemas = createFeatureSchemas(userTableConfig)
-    // .addCore('updateById', ({ baseSchema, idFieldsSchema }) => {
-    //     // we need to define the fieds so better-auth doesn't complain
-    //     // when using updateUser
-    //     const input = baseSchema
-    //         .extend({
-    //             name: z.string(),
-    //             lastName: z.string(),
-    //             image: z.string(),
-    //         })
-    //         .partial();
-
-    //     return {
-    //         service: baseSchema,
-    //         query: baseSchema,
-    //         form: input,
-    //         endpoint: { json: input, param: idFieldsSchema },
-    //     };
-    // })
+    .addSchema('updateById', ({ schemas }) => {
+        const input = schemas.inputData.update.partial();
+        return {
+            form: input,
+            endpoint: { json: input },
+        };
+    })
     .addSchema('updateSettingsById', ({ schemas }) => {
         const settingsUpdateSchema = z.object({
             settings: userSettingsSchema,

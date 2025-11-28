@@ -7,48 +7,46 @@ export const transactionSchemas = createFeatureSchemas(transactionTableConfig)
     /**
      * Get many transactions
      */
-    .addSchema('getMany', ({ schemas }) => {
+    .addSchema('getMany', ({ schemas, helpers }) => {
         const filtersSchema = z.object({
-            accountIds: z
-                .preprocess(
-                    (value) => (typeof value === 'string' ? [value] : value),
-                    z.array(z.string())
-                )
-                .optional(),
-            labelIds: z
-                .preprocess(
-                    (value) => (typeof value === 'string' ? [value] : value),
-                    z.array(z.string())
-                )
-                .optional(),
-            tagIds: z
-                .preprocess(
-                    (value) => (typeof value === 'string' ? [value] : value),
-                    z.array(z.string())
-                )
-                .optional(),
-            type: z
-                .preprocess(
-                    (value) => (typeof value === 'string' ? [value] : value),
-                    z.array(z.string())
-                )
-                .optional(),
-            currencies: z
-                .preprocess(
-                    (value) => (typeof value === 'string' ? [value] : value),
-                    z.array(z.string())
-                )
-                .optional(),
-            search: z.string().optional(),
-            startDate: z.coerce.date().optional(),
-            endDate: z.coerce.date().optional(),
+            accountIds: z.preprocess(
+                (value) => (typeof value === 'string' ? [value] : value),
+                z.array(z.string())
+            ),
+            labelIds: z.preprocess(
+                (value) => (typeof value === 'string' ? [value] : value),
+                z.array(z.string())
+            ),
+            tagIds: z.preprocess(
+                (value) => (typeof value === 'string' ? [value] : value),
+                z.array(z.string())
+            ),
+            type: z.preprocess(
+                (value) => (typeof value === 'string' ? [value] : value),
+                z.array(z.string())
+            ),
+            currencies: z.preprocess(
+                (value) => (typeof value === 'string' ? [value] : value),
+                z.array(z.string())
+            ),
+            search: z.string(),
+            startDate: z.coerce.date(),
+            endDate: z.coerce.date(),
         });
 
-        const input = schemas.inputData.insert.extend({
-            data: filtersSchema,
-        });
+        const querySchema = filtersSchema
+            .extend(helpers.buildPaginationSchema().shape)
+            .partial()
+            .optional();
 
-        return { service: input, query: input, endpoint: { query: filtersSchema } };
+        const withUserId = z
+            .object({
+                filters: filtersSchema.partial().optional(),
+                pagination: helpers.buildPaginationSchema().partial().optional(),
+            })
+            .extend(schemas.userId.shape);
+
+        return { service: withUserId, query: withUserId, endpoint: { query: querySchema } };
     })
     /**
      * Validate a transaction import
@@ -93,9 +91,10 @@ export const transactionSchemas = createFeatureSchemas(transactionTableConfig)
     .build();
 
 // Schema for transaction duplicate check results from DuckDB queries
-export const transactionParseDuplicateCheckSchema = transactionSchemas.validateImport.service.extend({
-    isDuplicate: z.boolean(),
-    existingTransactionId: z.string().optional().nullable(),
-});
+export const transactionParseDuplicateCheckSchema =
+    transactionSchemas.validateImport.service.extend({
+        isDuplicate: z.boolean(),
+        existingTransactionId: z.string().optional().nullable(),
+    });
 
 export type TTransactionParseDuplicateCheck = z.infer<typeof transactionParseDuplicateCheckSchema>;
