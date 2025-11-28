@@ -27,7 +27,7 @@ interface PreviewProps {
 }
 
 export const Preview: React.FC<PreviewProps> = ({
-    parseResult: { transactions, totalCount, newCount, duplicateCount },
+    parseResult: { transactions = [], totalCount, newCount, duplicateCount },
 }) => {
     const { activeFileId, setCurrentStep } = useImportModal();
     const [isImporting, setIsImporting] = useState(false);

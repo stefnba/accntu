@@ -8,13 +8,13 @@ import { CheckCircle2, Clock, Loader2 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 
 export const ProcessingAndPreviewStep: React.FC = () => {
-    const { activeFileId, setCurrentStep } = useImportModal();
+    const { activeFileId } = useImportModal();
     const [progress, setProgress] = useState(0);
     const [statusMessage, setStatusMessage] = useState('Preparing to process file...');
 
     const parseTransactions = useImportFileEndpoints.parse();
 
-    const { data, mutateAsync: initParse } = parseTransactions;
+    const { mutateAsync: initParse } = parseTransactions;
 
     useEffect(() => {
         if (!activeFileId) return;
@@ -102,6 +102,6 @@ export const ProcessingAndPreviewStep: React.FC = () => {
     }
 
     if (parseTransactions.data) {
-        return <Preview parseResult={parseTransactions.data} />;
+        return <Preview parseResult={parseTransactions.data.data} />;
     }
 };

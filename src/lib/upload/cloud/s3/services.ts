@@ -102,8 +102,6 @@ export const uploadFileToS3WithSignedUrl = async ({ url, file }: { url: string; 
         throw new Error(`Failed to upload file to S3: ${errorText}`);
     }
 
-    console.log('response from s3', response);
-
     return {
         success: true,
         file: {

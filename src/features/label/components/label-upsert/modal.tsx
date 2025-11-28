@@ -9,7 +9,7 @@ import { Label } from '@/components/ui/label';
 import { useLabelEndpoints } from '@/features/label/api';
 import { LabelSelectorContent } from '@/features/label/components/label-selector';
 import { useLabelUpsertModal } from '@/features/label/hooks';
-import { labelServiceSchemas } from '@/features/label/schemas';
+import { labelSchemas } from '@/features/label/schemas';
 
 export const LabelUpsertModal = () => {
     const { isModalOpen, closeModal, labelId, View, setView, setParentId, parentId } =
@@ -28,7 +28,7 @@ export const LabelUpsertModal = () => {
 
     const { form, Form, Input, SubmitButton, ColorSelect } = useUpsertForm({
         create: {
-            schema: labelServiceSchemas.insert,
+            schema: labelSchemas.create.form,
             defaultValues: {
                 name: '',
                 color: '',
@@ -49,7 +49,7 @@ export const LabelUpsertModal = () => {
             },
         },
         update: {
-            schema: labelServiceSchemas.update,
+            schema: labelSchemas.updateById.form,
             defaultValues: labelData
                 ? {
                       name: labelData.name,
