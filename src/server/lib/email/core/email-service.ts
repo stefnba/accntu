@@ -79,7 +79,7 @@ export class EmailService {
      * @param config The `EmailConfig` object for the email to be sent.
      * @returns An async function that accepts a `to` address and the template `data`.
      */
-    createSender<T extends EmailConfig>(
+    createSender<T extends EmailConfig<z.ZodType<TemplateRenderData>>>(
         config: T
     ): (payload: TemplateEmailPayload<TemplateData<T>>) => Promise<EmailSendResponse> {
         return (payload: TemplateEmailPayload<TemplateData<T>>) => this.send(config, payload);
@@ -91,7 +91,7 @@ export class EmailService {
      * @param config The email configuration parameters.
      * @returns An async function that accepts a `to` address and the template `data`.
      */
-    createSenderFromConfig<T extends z.ZodType>(
+    createSenderFromConfig<T extends z.ZodType<TemplateRenderData>>(
         config: CreateEmailConfigParams<T>
     ): (payload: TemplateEmailPayload<TemplateData<EmailConfig<T>>>) => Promise<EmailSendResponse> {
         const emailConfig = createEmailConfig(config);
