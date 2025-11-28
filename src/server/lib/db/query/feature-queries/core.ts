@@ -225,7 +225,7 @@ export class FeatureQueryBuilder<
 
         // Return a new builder with the wrapped query added
         return new FeatureQueryBuilder<
-            Q & Record<K, QueryFn<I, O>>,
+            Omit<Q, K> & Record<K, QueryFn<I, O>>,
             S,
             TTable,
             TConfig,

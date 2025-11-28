@@ -38,7 +38,7 @@ const AddBankCard = () => {
 };
 
 export const ConnectedBanksList = () => {
-    const { data: banks, isLoading, error } = useConnectedBankEndpoints.getAll({ query: {} });
+    const { data: banks, isLoading, error } = useConnectedBankEndpoints.getAll({});
 
     if (isLoading) {
         return (
