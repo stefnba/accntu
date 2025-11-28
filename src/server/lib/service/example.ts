@@ -51,6 +51,16 @@ const tagServices = createFeatureServices('tag')
     // Register standard services
     // .withStandard((builder) => builder.create().getById().getMany().createMany())
     .registerAllStandard()
+    // overwrite create service
+    .addService('create', () => ({
+        operation: 'create tag',
+        onNull: 'throw',
+        fn: (input: { overwrite: boolean }) => {
+            console.log('create', input);
+            return Promise.resolve(null);
+        },
+    }))
+    .registerAllStandard()
     .build();
 
 // Standard service
@@ -80,3 +90,9 @@ const customResult = await tagServices.createWithValidation({
     userId: 'user1',
 });
 console.log(customResult);
+
+const createResult = await tagServices.create({
+    data: { name: 'test' },
+    userId: 'user1',
+});
+console.log(createResult);

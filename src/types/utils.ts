@@ -27,3 +27,12 @@ export type Prettify<T> = {
 export type ExtractRequiredKeys<T> = {
     [K in keyof T]-?: undefined extends T[K] ? never : K;
 }[keyof T];
+
+/**
+ * Removes string index signatures from a type and prettifies the result.
+ * Useful for builder pattern return types where we want to remove constraints like `Record<string, never>`
+ * and return a clean object type with only the specific keys.
+ */
+export type StripIndexSignature<T> = Prettify<{
+    [K in keyof T as string extends K ? never : K]: T[K];
+}>;

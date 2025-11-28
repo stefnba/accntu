@@ -25,6 +25,14 @@ const tagQueries = createFeatureQueries('tag', tagTableConfig)
         },
     }))
     .registerAllStandard({ defaultFilters: { isActive: true } })
+    // overview create
+    .addQuery('create', () => ({
+        fn: (input: { overwrite: boolean }) => {
+            console.log('create', input);
+            return Promise.resolve(null);
+        },
+    }))
+    .registerAllStandard({ defaultFilters: { isActive: true } })
     .build();
 
 // ====================

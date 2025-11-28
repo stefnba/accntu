@@ -1,6 +1,7 @@
 import type { TFeatureSchemas } from '@/lib/schema/types';
 import { FeatureTableConfig } from '@/server/lib/db/table/feature-config';
 import { TFeatureTableConfig } from '@/server/lib/db/table/feature-config/types';
+import { StripIndexSignature } from '@/types/utils';
 import { Table } from 'drizzle-orm';
 import { z } from 'zod';
 
@@ -8,7 +9,7 @@ export class StandardSchemasBuilder<
     TTable extends Table,
     TConfig extends TFeatureTableConfig<TTable>,
     TTableConfig extends FeatureTableConfig<TTable, TConfig> = FeatureTableConfig<TTable, TConfig>,
-    TSchemas extends TFeatureSchemas = Record<string, never>,
+    TSchemas extends TFeatureSchemas = TFeatureSchemas,
 > {
     tableConfig: TTableConfig;
     schemas: TSchemas;
@@ -223,7 +224,7 @@ export class StandardSchemasBuilder<
     /**
      * Finalizes the builder and returns the accumulated schemas.
      */
-    done() {
+    done(): StripIndexSignature<TSchemas> {
         return this.schemas;
     }
 }

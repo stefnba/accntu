@@ -1,5 +1,6 @@
 import { QueryFn } from '@/server/lib/db/query/feature-queries/types';
 import { serviceHandler } from '@/server/lib/service/handler';
+import { StripIndexSignature } from '@/types/utils';
 import { NonNullableService, ServiceFn, TEmptyServices } from './types';
 
 export const standardOperations = [
@@ -264,7 +265,7 @@ export class StandardServiceBuilder<
     /**
      * Returns the built services object.
      */
-    done() {
+    done(): StripIndexSignature<TServices> {
         return this.services;
     }
 }

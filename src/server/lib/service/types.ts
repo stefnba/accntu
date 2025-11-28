@@ -4,11 +4,16 @@ import { QueryFn } from '@/server/lib/db/query/feature-queries/types';
 /**
  * Standard function signature for all service functions.
  * All service functions must be async and return a Promise.
+ * Uses contravariance hack (input: any) to allow specific service functions to be assignable
+ * to the generic constraint Record<string, ServiceFn>.
  *
  * @template Input - The input parameter type
  * @template Output - The return type
  */
-export type ServiceFn<Input = unknown, Output = unknown> = (args: Input) => Promise<Output>;
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export type ServiceFn<Input = any, Output = unknown> = {
+    bivarianceHack(args: Input): Promise<Output>;
+}['bivarianceHack'];
 
 /**
  * Empty object type used as the initial state in service builders.

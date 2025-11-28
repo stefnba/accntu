@@ -18,6 +18,7 @@ export const tagTableConfig = createFeatureTableConfig(tag)
     .build();
 
 export const tagSchemas = createFeatureSchemas(tagTableConfig)
+    .registerAllStandard()
     .addSchema('test', ({ schemas, helpers }) => ({
         query: schemas.base,
         body: schemas.inputData.insert,
@@ -26,7 +27,11 @@ export const tagSchemas = createFeatureSchemas(tagTableConfig)
             form: helpers.buildIdentifierSchema(),
         },
     }))
-    .withStandard((b) => b.create().getById().getMany())
+    // overwrite create schema
+    .addSchema('create', () => ({
+        query: z.object({ overwrite: z.boolean() }),
+    }))
+    .registerAllStandard()
     .build();
 
 // ==============================
@@ -36,5 +41,7 @@ export const tagSchemas = createFeatureSchemas(tagTableConfig)
 export const getManyService = tagSchemas.getMany.service;
 export type TGetManyService = z.infer<typeof getManyService>;
 
+export const createSchema = tagSchemas.create;
+
 type A = InferSchemasByLayer<typeof tagSchemas, 'query'>;
-type B = keyof A;
+export type B = keyof A;

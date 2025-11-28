@@ -16,6 +16,7 @@ import {
 } from '@/server/lib/db/table/feature-config';
 import { TFeatureTableConfig } from '@/server/lib/db/table/feature-config/types';
 import { AppErrors } from '@/server/lib/error';
+import { StripIndexSignature } from '@/types/utils';
 import { Table } from 'drizzle-orm';
 import z from 'zod';
 import { TStandardNewQueryConfig } from './types';
@@ -368,7 +369,7 @@ export class StandardQueryBuilder<
     /**
      * Returns the accumulated queries.
      */
-    done() {
+    done(): StripIndexSignature<TQueries> {
         return this.queries;
     }
 }

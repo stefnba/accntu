@@ -2,7 +2,7 @@ import { InferSchemaByLayerAndOperation, TFeatureSchemas } from '@/lib/schema/ty
 import { QueryFn, TEmptyQueries } from '@/server/lib/db/query/feature-queries/types';
 import { AppErrors } from '@/server/lib/error';
 import { serviceHandler } from '@/server/lib/service/handler';
-import { Prettify } from '@/types/utils';
+import { Prettify, StripIndexSignature } from '@/types/utils';
 import { StandardServiceBuilder } from './standard';
 import { NonNullableService, ServiceFn, TEmptyServices } from './types';
 
@@ -57,7 +57,7 @@ export class FeatureServiceBuilder<
      * @param queries - Built queries object (result of FeatureQueryBuilder.build())
      */
     registerQueries<const NewQueries extends Record<string, QueryFn>>(queries: NewQueries) {
-        return new FeatureServiceBuilder<TQueries & NewQueries, TSchemas, TServices>({
+        return new FeatureServiceBuilder<Prettify<TQueries & NewQueries>, TSchemas, TServices>({
             services: this.services,
             queries: { ...this.queries, ...queries },
             schemas: this.schemas,
@@ -71,7 +71,7 @@ export class FeatureServiceBuilder<
      * @param schemas - Feature schemas object
      */
     registerSchema<const NewSchemas extends TFeatureSchemas>(schemas: NewSchemas) {
-        return new FeatureServiceBuilder<TQueries, TSchemas & NewSchemas, TServices>({
+        return new FeatureServiceBuilder<TQueries, Prettify<TSchemas & NewSchemas>, TServices>({
             services: this.services,
             queries: this.queries,
             schemas: { ...this.schemas, ...schemas },
@@ -140,7 +140,7 @@ export class FeatureServiceBuilder<
     ): FeatureServiceBuilder<
         TQueries,
         TSchemas,
-        TServices & Record<K, NonNullableService<ServiceFn<Input, Output>>>
+        Prettify<Omit<TServices, K> & Record<K, NonNullableService<ServiceFn<Input, Output>>>>
     >;
 
     /**
@@ -165,7 +165,11 @@ export class FeatureServiceBuilder<
             operation?: string;
             onNull: 'return';
         }
-    ): FeatureServiceBuilder<TQueries, TSchemas, TServices & Record<K, ServiceFn<Input, Output>>>;
+    ): FeatureServiceBuilder<
+        TQueries,
+        TSchemas,
+        Prettify<Omit<TServices, K> & Record<K, ServiceFn<Input, Output>>>
+    >;
 
     /**
      * Implementation
@@ -189,8 +193,10 @@ export class FeatureServiceBuilder<
     ): FeatureServiceBuilder<
         TQueries,
         TSchemas,
-        TServices &
-            Record<K, ServiceFn<Input, Output> | NonNullableService<ServiceFn<Input, Output>>>
+        Prettify<
+            Omit<TServices, K> &
+                Record<K, ServiceFn<Input, Output> | NonNullableService<ServiceFn<Input, Output>>>
+        >
     > {
         const {
             fn,
@@ -218,6 +224,7 @@ export class FeatureServiceBuilder<
                       resource: this.name,
                   });
 
+        // Return a new builder with the wrapped service added
         return new FeatureServiceBuilder({
             services: { ...this.services, [key]: wrappedService },
             queries: this.queries,
@@ -239,7 +246,11 @@ export class FeatureServiceBuilder<
         const standardBuilder = standard(builder);
         const standardServices = standardBuilder.done();
 
-        return new FeatureServiceBuilder<TQueries, TSchemas, TServices & TBuilder['services']>({
+        return new FeatureServiceBuilder<
+            TQueries,
+            TSchemas,
+            Prettify<Omit<TServices, keyof TBuilder['services']> & TBuilder['services']>
+        >({
             services: { ...this.services, ...standardServices },
 
             queries: this.queries,
@@ -256,7 +267,11 @@ export class FeatureServiceBuilder<
 
         const standardServices = builder.all().done();
 
-        return new FeatureServiceBuilder<TQueries, TSchemas, TServices & typeof standardServices>({
+        return new FeatureServiceBuilder<
+            TQueries,
+            TSchemas,
+            Prettify<Omit<TServices, keyof typeof standardServices> & typeof standardServices>
+        >({
             services: { ...this.services, ...standardServices },
             queries: this.queries,
             schemas: this.schemas,
@@ -267,7 +282,7 @@ export class FeatureServiceBuilder<
     /**
      * Finalizes the builder and returns the services object.
      */
-    build(): Prettify<TServices> {
+    build(): StripIndexSignature<TServices> {
         return this.services;
     }
 }

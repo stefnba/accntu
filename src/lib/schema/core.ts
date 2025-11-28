@@ -1,15 +1,15 @@
 import { StandardSchemasBuilder } from '@/lib/schema/standard';
-import type { TFeatureSchemaObject, TFeatureSchemas } from '@/lib/schema/types';
+import type { TFeatureSchemaObject } from '@/lib/schema/types';
 import { FeatureTableConfig } from '@/server/lib/db/table/feature-config';
 import { paginationSchema } from '@/server/lib/db/table/feature-config/schemas';
 import { InferTableSchema, TFeatureTableConfig } from '@/server/lib/db/table/feature-config/types';
-import { Prettify } from '@/types/utils';
+import { Prettify, StripIndexSignature } from '@/types/utils';
 import { Table } from 'drizzle-orm';
 import { createInsertSchema, createSelectSchema, createUpdateSchema } from 'drizzle-zod';
 import { z } from 'zod';
 
 export class FeatureSchemasBuilder<
-    const TSchemas extends Record<string, TFeatureSchemas>,
+    const TSchemas extends Record<string, TFeatureSchemaObject>,
     const TTable extends Table,
     const TConfig extends TFeatureTableConfig<TTable>,
     const TTableConfig extends FeatureTableConfig<TTable, TConfig> = FeatureTableConfig<
@@ -127,7 +127,16 @@ export class FeatureSchemasBuilder<
             },
         });
 
-        return new FeatureSchemasBuilder<TSchemas & Record<K, O>, TTable, TConfig, TTableConfig>({
+        // Helper type to merge objects while effectively handling overwrites and removing index signatures for the new key
+        type NewSchemas = {
+            [P in keyof TSchemas as P extends K
+                ? never
+                : string extends P
+                  ? never
+                  : P]: TSchemas[P];
+        } & { [P in K]: O };
+
+        return new FeatureSchemasBuilder<Prettify<NewSchemas>, TTable, TConfig, TTableConfig>({
             schemas: { ...this.schemas, [key]: schema },
             config: this.tableConfig,
         });
@@ -152,7 +161,7 @@ export class FeatureSchemasBuilder<
         const standardSchemas = standardBuilder.done();
 
         return new FeatureSchemasBuilder<
-            TSchemas & TBuilder['schemas'],
+            Prettify<Omit<TSchemas, keyof TBuilder['schemas']> & TBuilder['schemas']>,
             TTable,
             TConfig,
             TTableConfig
@@ -174,7 +183,7 @@ export class FeatureSchemasBuilder<
         const standardSchemas = builder.all().done();
 
         return new FeatureSchemasBuilder<
-            TSchemas & typeof standardSchemas,
+            Prettify<Omit<TSchemas, keyof typeof standardSchemas> & typeof standardSchemas>,
             TTable,
             TConfig,
             TTableConfig
@@ -187,9 +196,7 @@ export class FeatureSchemasBuilder<
     /**
      * Finalizes the builder and returns the accumulated schemas object.
      */
-    build(): Prettify<{
-        [K in keyof TSchemas as string extends K ? never : K]: TSchemas[K];
-    }> {
+    build(): StripIndexSignature<TSchemas> {
         return this.schemas;
     }
 }

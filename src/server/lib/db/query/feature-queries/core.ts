@@ -17,11 +17,11 @@ import { TableOperationsBuilder } from '@/server/lib/db/query/table-operations';
 import { FeatureTableConfig } from '@/server/lib/db/table/feature-config';
 import { TFeatureTableConfig } from '@/server/lib/db/table/feature-config/types';
 import { AppErrors } from '@/server/lib/error';
-import { Prettify } from '@/types/utils';
+import { Prettify, StripIndexSignature } from '@/types/utils';
 import { Table } from 'drizzle-orm';
 
 export class FeatureQueryBuilder<
-    const Q extends Record<string, never>,
+    const Q extends Record<string, QueryFn>,
     const S extends TFeatureSchemas,
     const TTable extends Table,
     const TConfig extends TFeatureTableConfig<TTable>,
@@ -225,7 +225,7 @@ export class FeatureQueryBuilder<
 
         // Return a new builder with the wrapped query added
         return new FeatureQueryBuilder<
-            Omit<Q, K> & Record<K, QueryFn<I, O>>,
+            Prettify<Omit<Q, K> & Record<K, QueryFn<I, O>>>,
             S,
             TTable,
             TConfig,
@@ -261,7 +261,7 @@ export class FeatureQueryBuilder<
             queries[key] = this.queries[key];
         }
 
-        return new FeatureQueryBuilder<Pick<Q, K>, S, TTable, TConfig, TTableConfig>({
+        return new FeatureQueryBuilder<Prettify<Pick<Q, K>>, S, TTable, TConfig, TTableConfig>({
             queries: queries,
             schemas: this.schemas,
             config: this.tableConfig,
@@ -290,7 +290,13 @@ export class FeatureQueryBuilder<
         const standardBuilder = standard(builder);
         const standardQueries = standardBuilder.done();
 
-        return new FeatureQueryBuilder<Q & TBuilder['queries'], S, TTable, TConfig, TTableConfig>({
+        return new FeatureQueryBuilder<
+            Prettify<Omit<Q, keyof TBuilder['queries']> & TBuilder['queries']>,
+            S,
+            TTable,
+            TConfig,
+            TTableConfig
+        >({
             queries: { ...this.queries, ...standardQueries },
             schemas: this.schemas,
             config: this.tableConfig,
@@ -316,7 +322,7 @@ export class FeatureQueryBuilder<
         const standardQueries = builder.all().done();
 
         return new FeatureQueryBuilder<
-            Q & typeof standardQueries,
+            Prettify<Omit<Q, keyof typeof standardQueries> & typeof standardQueries>,
             S,
             TTable,
             TConfig,
@@ -332,7 +338,7 @@ export class FeatureQueryBuilder<
     /**
      * Finalizes the builder and returns the accumulated queries object.
      */
-    build(): Prettify<Q> {
+    build(): StripIndexSignature<Q> {
         return this.queries;
     }
 }
