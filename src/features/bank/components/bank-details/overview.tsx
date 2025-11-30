@@ -4,8 +4,10 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Description, Subtitle } from '@/components/ui/font';
 import { useConnectedBankEndpoints } from '@/features/bank/api';
+import { AccountCard } from '@/features/bank/components/bank-account/account-card';
+
 import { CreditCard } from 'lucide-react';
-import { AccountCard } from '../bank-cards';
+
 // import { TConnectedBankWithRelations } from '@/server/db';
 
 interface BankDetailsOverviewProps {
