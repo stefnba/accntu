@@ -22,11 +22,17 @@ interface AccountItemProps {
     };
     action?: React.ReactNode;
     size?: 'default' | 'sm';
+    className?: string;
 }
 
-export const AccountItem: React.FC<AccountItemProps> = ({ account, action, size = 'default' }) => {
+export const AccountItem: React.FC<AccountItemProps> = ({
+    account,
+    action,
+    size = 'default',
+    className,
+}) => {
     return (
-        <Item size={size} variant="outline" asChild key={account.id}>
+        <Item size={size} variant="outline" asChild key={account.id} className={className}>
             <Link href={`/banks/${account.bankId}/accounts/${account.id}`}>
                 <ItemMedia variant="icon">
                     <AccountTypeIcon type={account.type} />

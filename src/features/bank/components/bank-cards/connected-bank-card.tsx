@@ -2,7 +2,7 @@
 
 import { HorizontalDotList } from '@/components/horizontal-dot-list';
 import { Button } from '@/components/ui/button';
-import { CardContent, CardHeader, LinkCard } from '@/components/ui/card';
+import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import {
     DropdownMenu,
     DropdownMenuContent,
@@ -40,10 +40,10 @@ export const ConnectedBankCard: React.FC<ConnectedBankCardProps> = ({ bank }) =>
     const hiddenCount = connectedBankAccounts.length - MAX_VISIBLE_ACCOUNTS;
 
     return (
-        <LinkCard
-            href={`/banks/${bank.id}`}
-            className="group border-border hover:border-primary/20 transition-all duration-200 hover:shadow-md h-full flex flex-col"
-        >
+        <Card className="group border-border hover:border-primary/20 transition-all duration-200 hover:shadow-md h-full flex flex-col relative">
+            <Link href={`/banks/${bank.id}`} className="absolute inset-0 z-0" aria-hidden="true">
+                <span className="sr-only">View {globalBank?.name} details</span>
+            </Link>
             <CardHeader className="flex flex-row items-start justify-between space-y-0 pb-4">
                 <div className="flex items-center gap-3 min-w-0 flex-1">
                     <BankLogo
@@ -77,7 +77,7 @@ export const ConnectedBankCard: React.FC<ConnectedBankCardProps> = ({ bank }) =>
                         <Button
                             variant="ghost"
                             size="icon"
-                            className="h-8 w-8 text-muted-foreground hover:text-foreground -mr-2 shrink-0"
+                            className="h-8 w-8 text-muted-foreground hover:text-foreground -mr-2 shrink-0 relative z-10"
                             onClick={(e) => e.stopPropagation()}
                         >
                             <MoreVertical className="h-4 w-4" />
@@ -108,6 +108,7 @@ export const ConnectedBankCard: React.FC<ConnectedBankCardProps> = ({ bank }) =>
                                 <AccountItem
                                     size="sm"
                                     key={account.id}
+                                    className="relative z-10"
                                     account={{
                                         type: account.type,
                                         name: account.name,
@@ -121,7 +122,7 @@ export const ConnectedBankCard: React.FC<ConnectedBankCardProps> = ({ bank }) =>
                         {hiddenCount > 0 && (
                             <Link
                                 href={`/banks/${bank.id}`}
-                                className="text-sm text-muted-foreground text-center py-1 hover:text-foreground transition-colors"
+                                className="text-sm text-muted-foreground text-center py-1 hover:text-foreground transition-colors relative z-10"
                             >
                                 + {hiddenCount} more {pluralize(hiddenCount, 'account')}
                             </Link>
@@ -133,6 +134,6 @@ export const ConnectedBankCard: React.FC<ConnectedBankCardProps> = ({ bank }) =>
                     </div>
                 )}
             </CardContent>
-        </LinkCard>
+        </Card>
     );
 };
