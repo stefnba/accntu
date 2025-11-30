@@ -30,10 +30,7 @@ export function HorizontalDotList({
 
     return (
         <div
-            className={cn(
-                'flex flex-wrap items-center gap-2 text-xs text-muted-foreground',
-                className
-            )}
+            className={cn('flex flex-wrap items-center gap-2 text-muted-foreground', className)}
             {...props}
         >
             {items.map((child, index) => (
@@ -41,7 +38,7 @@ export function HorizontalDotList({
                     {child}
                     {/* Render separator if it's not the last item */}
                     {index < items.length - 1 && (
-                        <span className="select-none opacity-50" aria-hidden="true">
+                        <span className="select-none text-gray-300" aria-hidden="true">
                             {separator}
                         </span>
                     )}
