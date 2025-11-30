@@ -5,7 +5,7 @@ import { Card } from '@/components/ui/card';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { useTagEndpoints } from '@/features/tag/api';
 import { useTransactionEndpoints } from '@/features/transaction/api';
-import { formatCurrency } from '@/features/transaction/utils';
+import { formatCurrency } from '@/lib/utils/currency-formatter';
 import { Edit2, Trash2 } from 'lucide-react';
 import { useMemo } from 'react';
 

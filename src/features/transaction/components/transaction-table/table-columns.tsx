@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import { TagBadge } from '@/features/tag/components/tag-badge';
 import { useTransactionPeek } from '@/features/transaction/hooks';
 import { TTransaction as TTransactionQuery } from '@/features/transaction/server/db/queries';
-import { formatCurrency } from '@/features/transaction/utils';
+import { formatCurrency } from '@/lib/utils/currency-formatter';
 import { formatDate } from '@/lib/utils/date-formatter';
 import { IconArrowsUpDown, IconCalendar } from '@tabler/icons-react';
 import { ColumnDef } from '@tanstack/react-table';

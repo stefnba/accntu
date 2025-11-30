@@ -1,16 +1,17 @@
 import { Badge } from '@/components/ui/badge';
 import { useTransactionEndpoints } from '@/features/transaction/api';
 import { useTransactionPeek } from '@/features/transaction/hooks';
-import { IconCalendar } from '@tabler/icons-react';
-import { format } from 'date-fns';
-import React from 'react';
 import {
-    formatCurrency,
     getAmountWithSign,
     getTypeBadgeVariant,
     getTypeColor,
     getTypeIcon,
-} from '../../utils';
+} from '@/features/transaction/utils';
+import { IconCalendar } from '@tabler/icons-react';
+import { format } from 'date-fns';
+import React from 'react';
+
+import { formatCurrency } from '@/lib/utils/currency-formatter';
 
 export const PeekHeader = () => {
     const { peekTransactionId } = useTransactionPeek();
