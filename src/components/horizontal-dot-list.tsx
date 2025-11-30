@@ -15,6 +15,7 @@ interface HorizontalDotListProps extends React.HTMLAttributes<HTMLDivElement> {
  *   <span>Item 2</span>
  *   {false && <span>Item 3</span>}
  * </HorizontalDotList>
+ * // renders: "Item 1 • Item 2"
  */
 export function HorizontalDotList({
     children,
