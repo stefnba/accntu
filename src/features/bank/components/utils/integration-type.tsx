@@ -1,5 +1,6 @@
 import { Badge } from '@/components/ui/badge';
 import { TGlobalBank } from '@/features/bank/schemas/';
+import { cn } from '@/lib/utils';
 
 interface IntegrationTypeBadgeProps {
     integrationType: TGlobalBank['integrationTypes'] | null | undefined;
@@ -34,7 +35,7 @@ export const IntegrationTypeBadge: React.FC<IntegrationTypeBadgeProps> = ({ inte
     }
 
     return (
-        <Badge variant="outline" className={config.className}>
+        <Badge variant="outline" className={cn('text-xs px-1', config.className)}>
             {config.label}
         </Badge>
     );

@@ -1,6 +1,6 @@
 import { Card, CardContent, CardDescription, CardTitle } from '@/components/ui/card';
 import { BankLogo } from '@/features/bank/components/bank-logo';
-import { IntegrationTypeBadge } from '@/features/bank/components/integration-type';
+import { IntegrationTypeBadge } from '@/features/bank/components/utils/integration-type';
 import { TGlobalBank } from '@/features/bank/schemas';
 import Link from 'next/link';
 

@@ -8,7 +8,7 @@ import { AccountCount } from '@/features/bank/components/account-count';
 import { BankBreadcrumb } from '@/features/bank/components/bank-breadcrumb';
 import { BankDetailsTabNavigation } from '@/features/bank/components/bank-details/tab-navigation';
 import { BankLogo } from '@/features/bank/components/bank-logo';
-import { IntegrationTypeBadge } from '@/features/bank/components/integration-type';
+import { IntegrationTypeBadge } from '@/features/bank/components/utils/integration-type';
 import { useBankDetailsView } from '@/features/bank/hooks';
 import { ArrowLeft, Building2, FileText, RefreshCw } from 'lucide-react';
 import { useRouter } from 'next/navigation';
