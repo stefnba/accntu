@@ -142,7 +142,7 @@ class DateFormatter {
         return this.process((d) => {
             const now = dayjs();
             const diffDays = Math.abs(d.diff(now, 'day'));
-            return diffDays <= thresholdDays ? d.fromNow() : d.format(DATE_FORMATS.FULL_DATE);
+            return diffDays <= thresholdDays ? d.fromNow() : d.format(DATE_FORMATS.DEFAULT_DATE);
         });
     }
 
