@@ -9,17 +9,12 @@ import {
     DropdownMenuItem,
     DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { cn } from '@/lib/utils';
 import {
-    Building2,
-    Copy,
-    CreditCard,
-    Eye,
-    EyeOff,
-    MoreHorizontal,
-    TrendingUp,
-    Wallet,
-} from 'lucide-react';
+    AccountTypeIcon,
+    getAccountTypeColor,
+} from '@/features/bank/components/bank-account/account-icon';
+import { TGlobalBankAccount } from '@/features/bank/schemas';
+import { Copy, Eye, EyeOff, MoreHorizontal } from 'lucide-react';
 import Link from 'next/link';
 import { useState } from 'react';
 
@@ -27,7 +22,7 @@ interface AccountCardProps {
     account: {
         id: string;
         name: string;
-        type: string | null;
+        type: TGlobalBankAccount['type'] | null;
         accountNumber: string | null;
         iban: string | null;
         currentBalance: string | null;
@@ -35,36 +30,6 @@ interface AccountCardProps {
     };
     bankId: string;
 }
-
-const getAccountTypeIcon = (type: string) => {
-    switch (type) {
-        case 'checking':
-            return <Wallet className="h-5 w-5" />;
-        case 'savings':
-            return <Building2 className="h-5 w-5" />;
-        case 'credit_card':
-            return <CreditCard className="h-5 w-5" />;
-        case 'investment':
-            return <TrendingUp className="h-5 w-5" />;
-        default:
-            return <Wallet className="h-5 w-5" />;
-    }
-};
-
-const getAccountTypeColor = (type: string) => {
-    switch (type) {
-        case 'checking':
-            return 'bg-blue-50 text-blue-700 border-blue-200';
-        case 'savings':
-            return 'bg-green-50 text-green-700 border-green-200';
-        case 'credit_card':
-            return 'bg-purple-50 text-purple-700 border-purple-200';
-        case 'investment':
-            return 'bg-orange-50 text-orange-700 border-orange-200';
-        default:
-            return 'bg-gray-50 text-gray-700 border-gray-200';
-    }
-};
 
 export const AccountCard = ({ account, bankId }: AccountCardProps) => {
     const [showFullAccountNumber, setShowFullAccountNumber] = useState(false);
@@ -92,14 +57,7 @@ export const AccountCard = ({ account, bankId }: AccountCardProps) => {
                 <CardContent className="p-6">
                     <div className="flex items-start justify-between mb-4">
                         <div className="flex items-center gap-3">
-                            <div
-                                className={cn(
-                                    'p-2 rounded-lg border',
-                                    getAccountTypeColor(accountType)
-                                )}
-                            >
-                                {getAccountTypeIcon(accountType)}
-                            </div>
+                            <AccountTypeIcon type={account.type} />
                             <div>
                                 <h3 className="font-semibold text-gray-900 group-hover:text-gray-700">
                                     {account.name}

@@ -3,64 +3,33 @@
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { useConnectedBankEndpoints } from '@/features/bank/api';
-import { useAddBankModal } from '@/features/bank/hooks';
-import { Building2, Plus } from 'lucide-react';
+import { Building2 } from 'lucide-react';
 import { ConnectedBankCard } from './bank-cards';
-
-const AddBankCard = () => {
-    const { openModal } = useAddBankModal();
-
-    return (
-        <Card className="group cursor-pointer transition-all duration-200 hover:shadow-lg hover:shadow-gray-100 border-2 border-dashed border-gray-300 hover:border-gray-400">
-            <CardContent className="p-6">
-                <div className="flex items-center gap-4">
-                    <div className="w-12 h-12 rounded-lg bg-gray-50 flex items-center justify-center group-hover:bg-gray-100 transition-colors">
-                        <Plus className="h-6 w-6 text-gray-400 group-hover:text-gray-600" />
-                    </div>
-                    <div className="flex-1">
-                        <h3 className="font-semibold text-gray-900 mb-1">Add New Bank</h3>
-                        <p className="text-sm text-gray-500">
-                            Connect another bank account to manage all your finances in one place
-                        </p>
-                    </div>
-                    <Button
-                        variant="outline"
-                        size="sm"
-                        className="group-hover:bg-gray-50"
-                        onClick={() => openModal()}
-                    >
-                        Connect Bank
-                    </Button>
-                </div>
-            </CardContent>
-        </Card>
-    );
-};
 
 export const ConnectedBanksList = () => {
     const { data: banks, isLoading, error } = useConnectedBankEndpoints.getAll({});
 
     if (isLoading) {
         return (
-            <div className="space-y-4">
-                {Array.from({ length: 2 }).map((_, i) => (
-                    <Card key={i} className="animate-pulse">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                {Array.from({ length: 3 }).map((_, i) => (
+                    <Card key={i} className="animate-pulse border-border h-full">
                         <CardContent className="p-6">
                             <div className="flex items-start justify-between mb-6">
                                 <div className="flex items-center gap-4">
-                                    <div className="w-12 h-12 bg-gray-200 rounded-lg" />
+                                    <div className="h-12 w-12 bg-muted rounded-xl" />
                                     <div className="space-y-2">
-                                        <div className="h-5 bg-gray-200 rounded w-40" />
-                                        <div className="h-4 bg-gray-200 rounded w-48" />
+                                        <div className="h-5 bg-muted rounded w-40" />
+                                        <div className="h-4 bg-muted rounded w-24" />
                                     </div>
                                 </div>
-                                <div className="w-6 h-6 bg-gray-200 rounded" />
+                                <div className="h-8 w-8 bg-muted rounded" />
                             </div>
                             <div className="space-y-3">
-                                <div className="h-4 bg-gray-200 rounded w-32" />
-                                <div className="flex gap-3">
-                                    <div className="h-10 bg-gray-200 rounded-lg w-28" />
-                                    <div className="h-10 bg-gray-200 rounded-lg w-24" />
+                                <div className="h-3 bg-muted rounded w-32 mb-4" />
+                                <div className="space-y-2">
+                                    <div className="h-16 bg-muted rounded-lg w-full" />
+                                    <div className="h-16 bg-muted rounded-lg w-full" />
                                 </div>
                             </div>
                         </CardContent>
@@ -87,18 +56,14 @@ export const ConnectedBanksList = () => {
         );
     }
 
-    if (!banks || banks.length === 0) {
-        return (
-            <div className="space-y-4">
-                <AddBankCard />
-            </div>
-        );
-    }
+    const bankList = banks || [];
 
     return (
-        <div className="space-y-4">
-            {banks.map((bank) => (
-                <ConnectedBankCard key={bank.id} bank={bank} />
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 auto-rows-fr">
+            {bankList.map((bank) => (
+                <div key={bank.id} className="h-full">
+                    <ConnectedBankCard bank={bank} />
+                </div>
             ))}
         </div>
     );
