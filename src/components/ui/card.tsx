@@ -1,6 +1,7 @@
 import { RoutePath } from '@/lib/routes';
 import { cn } from '@/lib/utils';
 import { cva, VariantProps } from 'class-variance-authority';
+import { Route } from 'next';
 import Link from 'next/link';
 import * as React from 'react';
 import { IconType } from 'react-icons';
@@ -109,15 +110,16 @@ const CardAction = ({ children, className, ...props }: React.ComponentProps<'div
 /**
  * Custom Component for Card that is used to navigate to a page
  */
-const LinkCard = ({
+const LinkCard = <T extends string>({
     className,
     href,
     ...props
-}: React.ComponentProps<'div'> & { href: RoutePath }) => {
+}: React.ComponentProps<'div'> & { href: Route<T> | RoutePath }) => {
     return (
         <Link href={href}>
             <Card
-                className={cn('bg-transparent border-none shadow-none p-0', className)}
+                // className={cn('bg-transparent border-none shadow-none p-0', className)}
+                className={cn('', className)}
                 {...props}
             ></Card>
         </Link>
